@@ -26,76 +26,67 @@
 
     <body>
 
-        <!-- Header -->
-        <header>
+    <!-- Background (behind everything) -->
+    <div class="background">
 
-        <!-- Background -->
-        <div class="background">
+        <!-- Blurred background -->
+        <div class="background-blur"></div>
 
-            <!-- Blurred background -->
-            <div class="background-blur"></div>
+        <!-- Original, sharp image -->
+        <div class="image-frame">
 
-                <!-- Original, sharp image -->
-                <div class="image-frame">
+            <img src="images/SNG--O_3029--1_1--_2015_07_30_--L2_WEB.jpg"
+                 alt="">
 
-                <img src="images/SNG--O_3029--1_1--_2015_07_30_--L2_WEB.jpg" alt="">
-
-                <!-- Image attribution -->
-                <div class="image-credit">
+            <!-- Image attribution -->
+            <div class="image-credit">
                 <a href="https://lastmuseum.com/art/skalka-in-orava"
-                    target="_blank"
-                    rel="noopener noreferrer">
+                   target="_blank"
+                   rel="noopener noreferrer">
 
                     <span class="artwork-title">Skalka in Orava</span>
                     <span class="artist-name">Anna Zmeškalová</span>
 
                 </a>
-                </div>
-
             </div>
 
         </div>
+    </div>
 
-            <a href="#home" class="logo">Travel</a>
+    <!-- Header -->
+    <header>
 
-            <button id="menu-icon" aria-label="Toggle navigation" aria-expanded="false">
-                <i class="bx bx-menu"></i>
-            </button>
+        <a href="#home" class="logo">Travel</a>
 
-            <nav>
-                <ul class="navbar">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#package">Package</a></li>
-                    <li><a href="#destination">Destination</a></li>
-                    <li><a href="#contact">Contact Us</a></li>
-                </ul>
-            </nav>
+        <button id="menu-icon"
+                aria-label="Toggle navigation"
+                aria-expanded="false">
+            <i class="bx bx-menu"></i>
+        </button>
 
-        </header>
+        <nav>
+            <ul class="navbar">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#package">Package</a></li>
+                <li><a href="#destination">Destination</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+        </nav>
 
-        <!-- Main Content -->
-        <main>
+    </header>
 
-            <section id="home">
-                <!-- Home content -->
-            </section>
+    <!-- Main Content -->
+    <main>
 
-            <section id="package">
-                <!-- Package content -->
-            </section>
+        <section id="home"></section>
+        <section id="package"></section>
+        <section id="destination"></section>
+        <section id="contact"></section>
 
-            <section id="destination">
-                <!-- Destination content -->
-            </section>
+    </main>
 
-            <section id="contact">
-                <!-- Contact content -->
-            </section>
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
 
-        </main>
-
-        <!-- JavaScript -->
-        <script src="js/script.js"></script>
-
-    </body>
+</body>
 </html>
