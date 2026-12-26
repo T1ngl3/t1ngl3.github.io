@@ -1,9 +1,10 @@
+
+/* Universal */
 *{
     padding: 0;
     margin: 0;
     box-sizing: border-box;
 
-    font-family: 'Paytone One', sans-serif;
     font-family: 'Poppins', sans-serif;
 
     text-decoration: none;
@@ -11,6 +12,7 @@
     scroll-behavior: smooth;
 }
 
+/* Variables */
 :root{
     --bg-color: #fff;
     --text-color: #221314;
@@ -21,11 +23,13 @@
     --p-font: 1.1rem;
 }
 
+/* Body */
 body{
     background: var(--bg-color);
     color: var(--text-color);
 }
 
+/* Header */
 header{
     position: fixed;
     top: 0;
@@ -38,4 +42,77 @@ header{
     background: transparent;
     padding: 30px 18%;
     transition: ease .40s;
+}
+
+/* Logo */
+.logo{
+    font-family: 'Paytone One', sans-serif;
+    font-size: 35px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--bg-color);
+}
+
+/* Navigation */
+.navbar{
+    display: flex;
+}
+
+.navbar a{
+    color: var(--bg-color);
+    font-size: var(--p-font);
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 4px;
+    transition: ease .40s;
+}
+
+.navbar a:hover{
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Menu icon */
+#menu-icon{
+    background: transparent;
+    border: none;
+    color: var(--bg-color);
+    font-size: 35px;
+    cursor: pointer;
+    display: none;
+}
+
+/* Responsive navigation */
+@media (max-width: 1040px){
+
+    header{
+        padding: 18px 3%;
+        transition: .2s;
+    }
+
+    #menu-icon{
+        display: block;
+    }
+
+    .navbar{
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        width: 270px;
+        height: auto;
+        background: var(--main-color);
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        transition: .5s;
+    }
+
+    .navbar a{
+        display: block;
+        margin: 10px 0;
+    }
+
+    .navbar.active{
+        right: 0;
+    }
 }
