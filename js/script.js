@@ -36,3 +36,48 @@ document.querySelectorAll('.navbar a').forEach(link => {
     });
 
 });
+
+// Background image sizing
+const backgroundImage = document.querySelector('.image-frame img');
+const imageFrame = document.querySelector('.image-frame');
+
+function resizeBackground() {
+
+    if (!backgroundImage.complete ||
+        !backgroundImage.naturalWidth) {
+        return;
+    }
+
+    const imageRatio =
+        backgroundImage.naturalWidth /
+        backgroundImage.naturalHeight;
+
+    const screenRatio =
+        window.innerWidth /
+        window.innerHeight;
+
+    let width;
+    let height;
+
+    // Calculate dimensions using object-fit: contain
+    if (imageRatio > screenRatio) {
+        width = window.innerWidth;
+        height = width / imageRatio;
+    } else {
+        height = window.innerHeight;
+        width = height * imageRatio;
+    }
+
+    // Apply calculated dimensions
+    imageFrame.style.width = `${width}px`;
+    imageFrame.style.height = `${height}px`;
+}
+
+// Update when image loads
+backgroundImage.addEventListener('load', resizeBackground);
+
+// Update when window dimensions change
+window.addEventListener('resize', resizeBackground);
+
+// Initial calculation
+resizeBackground();
