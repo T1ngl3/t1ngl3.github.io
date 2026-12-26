@@ -297,4 +297,9 @@ nav {
     pointer-events: auto;
 
     z-index: 15;
+
+    caret-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    outline: none;
 }
