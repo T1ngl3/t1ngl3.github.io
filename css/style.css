@@ -274,3 +274,27 @@ nav {
 .artist-name {
     opacity: 0.8;
 }
+
+/* ==========================================
+   EASTER EGG
+========================================== */
+
+.easter-egg {
+    position: absolute;
+
+    /* Position relative to sharp image */
+    top: 57cqw;
+    left: 49cqw;
+
+    /* Square dimensions */
+    width: 3cqw;
+    aspect-ratio: 1 / 1;
+
+    /* Appearance */
+    background: transparent;
+
+    /* Make clickable */
+    pointer-events: auto;
+
+    z-index: 15;
+}
