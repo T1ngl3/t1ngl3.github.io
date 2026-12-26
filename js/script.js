@@ -1,83 +1,71 @@
 
-// Select menu elements
-const menu = document.querySelector('#menu-icon');
-const navbar = document.querySelector('.navbar');
-
-// Toggle mobile navigation
-menu.addEventListener('click', () => {
-
-    // Open or close the navigation
-    navbar.classList.toggle('active');
-
-    // Check whether the menu is open
-    const isOpen = navbar.classList.contains('active');
-
-    // Update accessibility attribute
-    menu.setAttribute('aria-expanded', isOpen);
-
-    // Change hamburger icon to X and vice versa
-    menu.querySelector('i').classList.toggle('bx-menu');
-    menu.querySelector('i').classList.toggle('bx-x');
-
-});
-
-// Close navigation when clicking a link
-document.querySelectorAll('.navbar a').forEach(link => {
-
-    link.addEventListener('click', () => {
-
-        navbar.classList.remove('active');
-
-        menu.setAttribute('aria-expanded', 'false');
-
-        menu.querySelector('i').classList.remove('bx-x');
-        menu.querySelector('i').classList.add('bx-menu');
-
-    });
-
-});
-
+// ==========================================
 // Background image sizing
+// ==========================================
+
 const backgroundImage = document.querySelector('.image-frame img');
 const imageFrame = document.querySelector('.image-frame');
 
+
 function resizeBackground() {
 
-    if (!backgroundImage.complete ||
-        !backgroundImage.naturalWidth) {
+    // Make sure the image has loaded
+    if (!backgroundImage.naturalWidth) {
         return;
     }
 
+    // Original image aspect ratio
     const imageRatio =
         backgroundImage.naturalWidth /
         backgroundImage.naturalHeight;
 
-    const screenRatio =
-        window.innerWidth /
-        window.innerHeight;
+    // Available viewport dimensions
+    const screenWidth = window.innerWidth;
+    const screenHeight = window.innerHeight;
+
+    const screenRatio = screenWidth / screenHeight;
 
     let width;
     let height;
 
-    // Calculate dimensions using object-fit: contain
+    // Scale image without cropping
     if (imageRatio > screenRatio) {
-        width = window.innerWidth;
+
+        width = screenWidth;
         height = width / imageRatio;
+
     } else {
-        height = window.innerHeight;
+
+        height = screenHeight;
         width = height * imageRatio;
+
     }
 
-    // Apply calculated dimensions
+    // Apply dimensions to image frame
     imageFrame.style.width = `${width}px`;
     imageFrame.style.height = `${height}px`;
 }
 
-// Update when image loads
-backgroundImage.addEventListener('load', resizeBackground);
 
-// Update when window dimensions change
+// ==========================================
+// Image loading
+// ==========================================
+
+if (backgroundImage.complete && backgroundImage.naturalWidth) {
+
+    resizeBackground();
+
+} else {
+
+    backgroundImage.addEventListener('load', resizeBackground, {
+        once: true
+    });
+
+}
+
+
+// ==========================================
+// Window resizing
+// ==========================================
+
 window.addEventListener('resize', resizeBackground);
-
-// Initial calculation
-resizeBackground();
