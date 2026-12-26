@@ -36,17 +36,20 @@ body{
 }
 
 /* Header */
-header{
-    position: fixed;
+header {
+    position: absolute;
     top: 0;
-    right: 0;
+    left: 0;
     width: 100%;
-    z-index: 1000;
+    z-index: 10;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     background: transparent;
-    padding: 30px 18%;
+    padding: 30px 5%;
+
     transition: ease .40s;
 }
 
