@@ -205,11 +205,3 @@ header {
     opacity: 0.8;
 }
 
-/* Mobile adjustments */
-@media (max-width: 600px) {
-    .image-credit {
-        bottom: 8px;
-        left: 8px;
-        font-size: 0.65rem;
-    }
-}
