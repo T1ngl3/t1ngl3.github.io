@@ -43,6 +43,7 @@ header {
     width: 100%;
     z-index: 10;
 
+    pointer-events: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -155,6 +156,7 @@ header {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    pointer-events: none;
 
     overflow: visible;
 }
