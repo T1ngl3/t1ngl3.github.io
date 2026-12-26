@@ -41,54 +41,62 @@ header {
     top: 0;
     left: 0;
     width: 100%;
+
     z-index: 10;
 
-    pointer-events: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
 
+    padding: 3cqw 5cqw;
     background: transparent;
-    padding: 30px 5%;
-
-    transition: ease .40s;
 }
 
 /* Logo */
-.logo{
+.logo {
     font-family: 'Paytone One', sans-serif;
-    font-size: 35px;
+    font-size: clamp(12px, 4cqw, 35px);
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 0.1cqw;
     color: var(--bg-color);
+    white-space: nowrap;
 }
 
 /* Navigation */
-.navbar{
-    display: flex;
+nav {
+    flex-shrink: 0;
 }
 
-.navbar a{
+.navbar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5cqw;
+    white-space: nowrap;
+}
+
+.navbar a {
+    display: block;
+
     color: var(--bg-color);
-    font-size: var(--p-font);
+    font-size: clamp(8px, 1.8cqw, 18px);
     font-weight: 500;
-    padding: 10px 22px;
-    border-radius: 4px;
+
+    padding: 0.8cqw 1.2cqw;
+    border-radius: 0.4cqw;
+
+    white-space: nowrap;
     transition: ease .40s;
 }
 
-.navbar a:hover{
+.navbar a:hover {
     background: var(--bg-color);
     color: var(--text-color);
 }
 
-/* Menu icon */
-#menu-icon{
-    background: transparent;
-    border: none;
-    color: var(--bg-color);
-    font-size: 35px;
-    cursor: pointer;
+/* No hamburger */
+#menu-icon {
     display: none;
 }
 
@@ -159,6 +167,8 @@ header {
     pointer-events: none;
 
     overflow: visible;
+
+    container-type: inline-size;
 }
 
 /* Original image */
