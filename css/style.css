@@ -44,6 +44,32 @@ header{
     transition: ease .40s;
 }
 
+/* background */
+.background{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.background::before{
+    content: "";
+    position: absolute;
+    inset: -30px;
+
+    background: url("../images/background.jpg") center / cover no-repeat;
+    filter: blur(20px);
+}
+
+.background::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: url("../images/background.jpg") center / contain no-repeat;
+}
+
+
 /* Logo */
 .logo{
     font-family: 'Paytone One', sans-serif;
