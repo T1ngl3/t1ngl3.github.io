@@ -181,8 +181,8 @@ const destinationPage = "cryptic.html";
 // SOUND CONFIGURATION
 // ==========================================
 
-const correctSound = new Audio("sounds/correct.mp3");
-const wrongSound = new Audio("sounds/wrong.mp3");
+const correctSound = new Audio("sounds/success.mp3");
+const wrongSound = new Audio("sounds/defeat.mp3");
 
 
 // ==========================================

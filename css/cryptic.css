@@ -1,0 +1,373 @@
+/* ==========================================
+   UNIVERSAL
+========================================== */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+
+    font-family: 'Poppins', sans-serif;
+
+    text-decoration: none;
+    list-style: none;
+}
+
+
+/* ==========================================
+   BODY
+========================================== */
+
+body {
+    background: #fff;
+    color: #221314;
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    z-index: 0;
+
+    overflow: hidden;
+}
+
+
+/* Blurred background */
+
+.background-blur {
+    position: absolute;
+    inset: -30px;
+
+    background:
+        url("../images/squid_collage.png")
+        center / cover no-repeat;
+
+    filter: blur(20px);
+}
+
+
+/* ==========================================
+   SHARP IMAGE FRAME
+========================================== */
+
+.image-frame {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    overflow: visible;
+
+    container-type: inline-size;
+}
+
+
+.main-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* ==========================================
+   IMAGE ATTRIBUTION
+========================================== */
+
+.image-credit {
+    position: absolute;
+
+    bottom: 10px;
+    left: 10px;
+
+    z-index: 20;
+
+    font-size: clamp(8px, 1.2cqw, 12px);
+    font-weight: 300;
+
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+}
+
+.image-credit a {
+    display: flex;
+    flex-direction: column;
+
+    color: white;
+}
+
+.image-credit a:hover {
+    text-decoration: underline;
+}
+
+.artwork-title {
+    font-weight: 500;
+}
+
+.artist-name {
+    opacity: 0.8;
+}
+
+
+/* ==========================================
+   CRYPTIC CONTAINER
+========================================== */
+
+.cryptic-container {
+    position: absolute;
+    inset: 0;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   PUZZLE SECTIONS
+========================================== */
+
+#puzzle-container {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 4cqw;
+
+    padding: 5cqw;
+}
+
+
+.puzzle-section {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 1cqw;
+
+    pointer-events: auto;
+
+    color: white;
+
+    text-align: center;
+
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+}
+
+
+/* Clue sentence */
+
+.puzzle-clue {
+    font-size: clamp(10px, 1.8cqw, 20px);
+
+    font-weight: 400;
+}
+
+
+/* ==========================================
+   ANSWER INPUT
+========================================== */
+
+.answer-input {
+    display: flex;
+    justify-content: center;
+    gap: 0.35cqw;
+
+    pointer-events: auto;
+}
+
+
+/* Individual letter boxes */
+
+.answer-letter {
+    width: 3cqw;
+    height: 3cqw;
+
+    min-width: 22px;
+    min-height: 22px;
+
+    max-width: 42px;
+    max-height: 42px;
+
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 0.2cqw;
+
+    background: rgba(30, 30, 30, 0.45);
+
+    color: white;
+
+    font-size: clamp(12px, 1.8cqw, 20px);
+    font-weight: 600;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    outline: none;
+
+    caret-color: transparent;
+
+    transition: background 0.2s ease,
+                border 0.2s ease;
+}
+
+
+/* Focused letter */
+
+.answer-letter:focus {
+    border: 2px solid white;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+
+/* Correct answer */
+
+.answer-letter.correct {
+    background: #65b77a;
+    border-color: #65b77a;
+}
+
+
+/* Incorrect answer */
+
+.answer-letter.wrong {
+    background: #d66b6b;
+    border-color: #d66b6b;
+}
+
+
+/* Disabled after correct answer */
+
+.answer-letter:disabled {
+    opacity: 1;
+    color: white;
+}
+
+
+/* ==========================================
+   HIDDEN TEXT
+========================================== */
+
+.hidden-text {
+    position: absolute;
+
+    left: 50%;
+    bottom: 10%;
+
+    transform: translateX(-50%);
+
+    width: 80%;
+
+    text-align: center;
+
+    color: red;
+
+    font-size: clamp(12px, 2cqw, 22px);
+    font-weight: 500;
+
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.6s ease;
+
+    pointer-events: none;
+}
+
+
+/* Revealed text */
+
+.hidden-text.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* ==========================================
+   ALWAYS VISIBLE TEXT
+========================================== */
+
+.always-visible-text {
+    position: absolute;
+
+    left: 50%;
+    top: 5%;
+
+    transform: translateX(-50%);
+
+    width: 80%;
+
+    text-align: center;
+
+    color: white;
+
+    font-size: clamp(8px, 2cqw, 14px);
+    font-weight: 500;
+
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+
+    pointer-events: none;
+}
+
+/* ==========================================
+   FINAL MESSAGE
+========================================== */
+
+.final-message {
+    position: absolute;
+
+    left: 50%;
+    top: 70%;
+
+    transform: translate(-50%, -50%);
+
+    width: 80%;
+
+    text-align: center;
+
+    color: #e85b5b;
+
+    font-size: clamp(8px, 2cqw, 14px);
+    font-weight: 500;
+
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+
+    pointer-events: none;
+
+    animation: finalReveal 1s ease forwards;
+}
+
+@keyframes finalReveal {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}

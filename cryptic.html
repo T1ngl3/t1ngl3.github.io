@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>tngls refugium – Cryptic</title>
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <link rel="stylesheet" href="css/cryptic.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background">
+
+        <div class="background-blur"></div>
+
+        <div class="image-frame">
+
+            <!-- Main background image -->
+            <img class="main-image"
+                 src="images/squid_collage.png"
+                 alt="">
+
+            <!-- Image attribution -->
+            <div class="image-credit">
+                <a href="https://t1ngl3.github.io"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <span class="artwork-title">Untitled</span>
+                    <span class="artist-name">Me</span>
+
+                </a>
+            </div>
+
+            <!-- Always visible text -->
+            <div class="always-visible-text">
+                <p>Die Rätsel auf dieser Seite folgen grob den Konventionen von "Cryptic Crossword Clues"</p>
+                <p>Gegeben sind Sätze die (1.) eine Definition enthalten, also das Lösungswort in anderen Worten;</p>
+                <p>(2.) Futter enthalten, d.h. Wörter die zu manipulieren sind;</p>
+                <p> und (3.) Indikatoren enthalten, also Wörter (meist Verben) die angeben welche Manipulation auszuführen ist (!diese sind angrenzend zu ihrem Futter).</p>
+                <p>(der gemeine (4.) Fall sind Ersetzungen von Wörtern oder Zeichen mit bekannten Alternativen bspw. Kreiszahl -> pi oder fünf -> V)</p>
+                <p>Indikatoren können unter anderem (i) Teile auswählen (ii) Teile löschen (iii) Reihenfolgen angeben (iv) Anagramme bilden</p>
+                <p>Hier ein (unsinniges) Beispiel:</p>
+                <p>Tödlich, extreme Firma vor Tal (5)</p>
+                <p>Lösung: Fatal; Definition: Tödlich; Futter: Firma, Tal; Indikatoren: extreme (äußere Buchstaben), vor (nutzlos/Reihenfolge)</p>
+                <p>Keine Sorge: Es benötigt nur zwei korrekt gelöste Rätsel :)</p>
+            </div>
+
+            <!-- Cryptic puzzles -->
+            <div class="cryptic-container">
+
+                <div id="puzzle-container"></div>
+
+                <!-- Hidden text -->
+                <div id="hidden-text" class="hidden-text">
+                    <p id="reveal-message"></p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/cryptic.js"></script>
+
+</body>
+</html>
