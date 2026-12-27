@@ -148,6 +148,10 @@ puzzles.forEach((puzzle, index) => {
         letter.autocomplete = 'off';
         letter.spellcheck = false;
 
+        // Mobile keyboard settings
+        letter.inputMode = "text";
+        letter.enterKeyHint = "done";
+
         letter.setAttribute('aria-label', `Letter ${i + 1}`);
 
         letters.push(letter);
@@ -171,18 +175,25 @@ puzzles.forEach((puzzle, index) => {
 
         letter.addEventListener('input', function() {
 
-            letter.value = letter.value
-                .replace(/[^a-zA-Z]/g, '')
-                .toUpperCase()
-                .slice(-1);
+    letter.value = letter.value
+        .replace(/[^a-zA-Z]/g, '')
+        .toUpperCase()
+        .slice(-1);
 
-            if (letter.value && i < letters.length - 1) {
+    if (letter.value && i < letters.length - 1) {
 
-                letters[i + 1].focus();
+        letters[i + 1].focus();
 
-            }
+    }
 
-        });
+    // Automatically check when the final letter is entered
+    if (letter.value && i === letters.length - 1) {
+
+        checkAnswer(letters, puzzle);
+
+    }
+
+});
 
 
         // Backspace navigation
