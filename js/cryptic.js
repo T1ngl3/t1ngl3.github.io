@@ -17,7 +17,7 @@ const puzzles = [
     },
 
     {
-        clue: "Vater beginnt Geige ohne G und E nachzuahmen. (7)",
+        clue: "Vater beginnt Geige ohne G und E auf englisch nachzuahmen. (7)",
         answer: "PAPAGEI"
     }
 
