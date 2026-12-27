@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>tngls refugium : sliding </title>
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <link rel="stylesheet" href="css/sliding.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background">
+
+        <div class="background-blur"></div>
+
+        <div class="image-frame">
+
+            <!-- Main background image -->
+            <img class="main-image"
+                 src="images/insect_background.png"
+                 alt="">
+
+            <!-- Buttons underneath draggable images -->
+            <div class="button-layer">
+
+                <button class="slider-button" type="button">
+                    Button 1
+                </button>
+
+                <button class="slider-button" type="button">
+                    Button 2
+                </button>
+
+                <button class="slider-button" type="button">
+                    Button 3
+                </button>
+
+            </div>
+
+            <!-- Draggable images -->
+            <div class="draggable-layer">
+
+                <img class="draggable"
+                     src="images/butterfly.png"
+                     alt="Draggable image 1"
+                     draggable="false"
+                     style="left: 15%; top: 20%;">
+
+                <img class="draggable"
+                     src="images/dragonfly.png"
+                     alt="Draggable image 2"
+                     draggable="false"
+                     style="left: 40%; top: 25%;">
+
+                <img class="draggable"
+                     src="images/grasshopper.png"
+                     alt="Draggable image 3"
+                     draggable="false"
+                     style="left: 65%; top: 20%;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/sliding.js"></script>
+
+</body>
+</html>

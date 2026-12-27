@@ -1,0 +1,195 @@
+/* ==========================================
+   UNIVERSAL
+========================================== */
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+
+    font-family: 'Poppins', sans-serif;
+
+    text-decoration: none;
+    list-style: none;
+    scroll-behavior: smooth;
+}
+
+
+/* ==========================================
+   VARIABLES
+========================================== */
+
+:root {
+    --bg-color: #fff;
+    --text-color: #221314;
+}
+
+
+/* ==========================================
+   BODY
+========================================== */
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   BACKGROUND
+========================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+
+    z-index: 0;
+
+    overflow: hidden;
+}
+
+
+/* Blurred background */
+
+.background-blur {
+    position: absolute;
+    inset: -30px;
+
+    background:
+        url("../images/insect_background.png")
+        center / cover no-repeat;
+
+    filter: blur(20px);
+}
+
+
+/* ==========================================
+   SHARP IMAGE FRAME
+========================================== */
+
+.image-frame {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    overflow: visible;
+
+    container-type: inline-size;
+}
+
+
+/* Main image */
+
+.main-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+
+/* ==========================================
+   BUTTON LAYER
+========================================== */
+
+.button-layer {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    display: flex;
+
+    align-items: flex-end;
+    justify-content: center;
+
+    gap: 2cqw;
+
+    padding: 5cqw;
+
+    pointer-events: none;
+}
+
+
+/* Buttons */
+
+.slider-button {
+    padding: 1cqw 2cqw;
+
+    border: none;
+    border-radius: 0.5cqw;
+
+    background: white;
+    color: var(--text-color);
+
+    font-size: clamp(8px, 1.5cqw, 16px);
+    font-weight: 500;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    transition: background 0.3s ease;
+}
+
+
+/* Button hover */
+
+.slider-button:hover {
+    background: #ddd;
+}
+
+
+/* ==========================================
+   DRAGGABLE IMAGE LAYER
+========================================== */
+
+.draggable-layer {
+    position: absolute;
+    inset: 0;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* Individual draggable images */
+
+.draggable {
+    position: absolute;
+
+    width: 15%;
+
+    height: auto;
+
+    object-fit: contain;
+
+    pointer-events: auto;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+
+/* While dragging */
+
+.draggable:active {
+    cursor: grabbing;
+}
