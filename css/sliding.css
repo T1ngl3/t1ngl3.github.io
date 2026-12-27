@@ -169,8 +169,6 @@ body {
 .draggable {
     position: absolute;
 
-    width: 15%;
-
     height: auto;
 
     object-fit: contain;
