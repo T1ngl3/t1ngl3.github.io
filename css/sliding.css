@@ -191,3 +191,58 @@ body {
 .draggable:active {
     cursor: grabbing;
 }
+
+/* ==========================================
+   IMAGE ATTRIBUTION
+========================================== */
+
+.image-credit {
+    position: absolute;
+
+    bottom: 10px;
+    left: 10px;
+
+    z-index: 20;
+
+    font-size: clamp(8px, 1.2cqw, 12px);
+    font-weight: 300;
+
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8);
+
+    pointer-events: auto;
+}
+
+
+/* Attribution link */
+
+.image-credit a {
+    display: flex;
+    flex-direction: column;
+
+    color: black;
+
+    text-decoration: none;
+
+    pointer-events: auto;
+}
+
+
+/* Attribution hover */
+
+.image-credit a:hover {
+    text-decoration: underline;
+}
+
+
+/* Artwork title */
+
+.artwork-title {
+    font-weight: 500;
+}
+
+
+/* Artist name */
+
+.artist-name {
+    opacity: 0.8;
+}
