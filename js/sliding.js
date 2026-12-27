@@ -156,3 +156,83 @@ draggableImages.forEach(image => {
     image.addEventListener('pointercancel', stopDragging);
 
 });
+
+
+// ==========================================
+// BUTTON SEQUENCE CONFIGURATION
+// ==========================================
+
+// Define the correct sequence here.
+// Use the button IDs defined in slider.html.
+
+const correctSequence = [
+    "grasshopper-button",
+    "dragonfly-button",
+    "scarab-button",
+    "butterfly-button",
+    "small-button"
+];
+
+// Page to open when the sequence is completed
+const destinationPage = "cryptic.html";
+
+
+// ==========================================
+// SOUND CONFIGURATION
+// ==========================================
+
+const correctSound = new Audio("sounds/correct.mp3");
+const wrongSound = new Audio("sounds/wrong.mp3");
+
+
+// ==========================================
+// SEQUENCE LOGIC
+// ==========================================
+
+let currentSequencePosition = 0;
+
+
+// Get all sequence buttons
+const sequenceButtons = document.querySelectorAll(".slider-button");
+
+
+// ==========================================
+// BUTTON PRESS
+// ==========================================
+
+sequenceButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const pressedButton = button.id;
+
+        // Check whether the pressed button is correct
+        if (pressedButton === correctSequence[currentSequencePosition]) {
+
+            // Correct button
+            correctSound.currentTime = 0;
+            correctSound.play();
+
+            currentSequencePosition++;
+
+            // Check whether the sequence is complete
+            if (currentSequencePosition === correctSequence.length) {
+
+                window.location.href = destinationPage;
+
+            }
+
+        } else {
+
+            // Wrong button
+            wrongSound.currentTime = 0;
+            wrongSound.play();
+
+            // Reset sequence
+            currentSequencePosition = 0;
+
+        }
+
+    });
+
+});
